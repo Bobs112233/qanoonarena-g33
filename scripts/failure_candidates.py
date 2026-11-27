@@ -8,13 +8,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
-from harness.common import Corpus
-
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from harness.common import Corpus
 
 
 def load_jsonl(path: Path) -> list[dict]:
