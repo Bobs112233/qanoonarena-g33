@@ -21,10 +21,14 @@ def require(path: Path, label: str):
     return True
 
 
-for path in ("contrib/G33.jsonl", "review/G33.csv", "MEMORY.md", "MODEL_CARD.md",
+for path in ("SUBMISSION.md", "contrib/G33.jsonl", "review/G33.csv", "MEMORY.md", "MODEL_CARD.md",
              "ERRORS.csv", "DEVIATIONS.md", "report/section.tex", "report/section.pdf",
              "report/dashboard_dev.png"):
     require(ROOT / path, path)
+
+submission_note = ROOT / "SUBMISSION.md"
+if submission_note.is_file() and "Pending" in submission_note.read_text():
+    missing.append("SUBMISSION.md still has pending repository or adapter links")
 
 card = ROOT / "MODEL_CARD.md"
 if card.is_file() and "Pending" in card.read_text():
