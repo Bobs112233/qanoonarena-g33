@@ -13,6 +13,7 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
+\usepackage{float}
 
 % ---- fill these in ---------------------------------------------------
 \newcommand{\groupid}{G33}
@@ -51,8 +52,11 @@ builder. The leakage checker found no overlap with evaluation questions. A1 QLoR
 uses the pinned Qwen3-4B backbone, two epochs,
 LoRA rank 16, alpha 32, dropout 0.05, learning rate $2\times10^{-4}$ and maximum
 sequence length 2048. Training completed all 464 steps on a Tesla T4 in 203.7
-minutes (3.40 GPU-hours). \todo{Insert adapter link, hash and loss curve after
-artifact transfer.}
+minutes (3.40 GPU-hours). The adapter's harness hash is
+\texttt{41b6626b72b8}; its weights have SHA-256 prefix
+\texttt{34c6ee3ff2916142}. The logged training loss decreased from 0.687
+at step 10 to 0.146 at step 460. The archive is available at
+\href{https://drive.google.com/file/d/1wTSQ339InizUr40YJ_y8d_1tFwbjx8DE/view}{the G33 Drive link}.
 
 \subsection{Citation monitor}
 The citation monitor checks both the JSON citation list and bracketed citations in
@@ -63,11 +67,10 @@ model's answer, so the error remains visible for evaluation.
 \section{Results}
 \label{sec:\groupid-results}
 
-Table~\ref{tab:\groupid-main} gives the four versions on the practice set, the mean over the three
-fixed seeds, with 95\% bootstrap confidence intervals over conversations. Paste the rows printed
-by \texttt{python -m harness.summarize --group \groupid{} --split dev --latex}.
+Table~\ref{tab:\groupid-main} summarizes the four versions on the practice set. Each value
+is the mean over three fixed seeds; score intervals are 95\% bootstrap intervals over conversations.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \caption{Four versions of group \groupid{} on the practice set (mean of 3 seeds, 95\% CI).}
 \label{tab:\groupid-main}
@@ -76,9 +79,9 @@ by \texttt{python -m harness.summarize --group \groupid{} --split dev --latex}.
 Version & Score & Accuracy & Citation F1 & Abstain F1 & Memory recall & Tokens/turn \\
 \midrule
 M0+A0 & \todo{} & & & & & \\
-Mx+A0 & & & & & & \\
-M0+Ax & & & & & & \\
-Mx+Ax & & & & & & \\
+M3+A0 & & & & & & \\
+M0+A1 & & & & & & \\
+M3+A1 & & & & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -87,7 +90,7 @@ Mx+Ax & & & & & & \\
 points. Interaction: \todo{+x.xx [a, b]} points. \todo{One sentence each: do memory and training add up,
 overlap or interfere?}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \caption{Ablation inside the memory variant (practice set, best adapter).}
 \label{tab:\groupid-ablation}
@@ -101,7 +104,7 @@ Six recent user events (default) & \todo{} & & \\
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \caption{Cost of each version.}
 \label{tab:\groupid-cost}
@@ -110,9 +113,9 @@ Six recent user events (default) & \todo{} & & \\
 Version & Latency p50 (ms) & Latency p95 (ms) & Training GPU-hours \\
 \midrule
 M0+A0 & & & 0 \\
-Mx+A0 & & & 0 \\
-M0+Ax & & & \\
-Mx+Ax & & & \\
+M3+A0 & & & 0 \\
+M0+A1 & & & \\
+M3+A1 & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -120,7 +123,7 @@ Mx+Ax & & & \\
 \section{Analysis}
 \label{sec:\groupid-analysis}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \caption{Labelled failures per version (codes E1 to E8, from \texttt{ERRORS.csv}).}
 \label{tab:\groupid-errors}
@@ -129,7 +132,7 @@ Mx+Ax & & & \\
 Version & E1 & E2 & E3 & E4 & E5 & E6 & E7 & E8 \\
 \midrule
 M0+A0 & & & & & & & & \\
-Mx+Ax & & & & & & & & \\
+M3+A1 & & & & & & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
