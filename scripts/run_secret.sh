@@ -27,5 +27,7 @@ run M0 A0
 run M3 A0
 run M0 A1 --adapter-path "$ADAPTER_PATH"
 run M3 A1 --adapter-path "$ADAPTER_PATH"
-python -m harness.summarize --group "$GROUP" --split test
+# The instructor does not release gold answers for this split, so there are no
+# scored CSV rows to summarize locally. The manifests and predictions are still
+# required for submission.
 python -m harness.trace_export --group "$GROUP" --split test
