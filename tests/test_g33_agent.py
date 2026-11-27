@@ -29,6 +29,9 @@ class TimelineMemoryTests(unittest.TestCase):
         self.assertIn("1960", read.text)
         self.assertEqual(read.doc_ids, ["PPC-17"])
         self.assertNotIn("short", read.text)
+        amendment_edges = [e for e in self.memory.graphs["case"]["edges"]
+                           if e["relation"] == "amended_by"]
+        self.assertTrue(any("1960" in e["years_mentioned"] for e in amendment_edges))
 
     def test_budget_and_reset(self):
         self.memory.write("case", 1, "This matter is about dishonestly issuing a cheque on 3 March 2025.", None, {})

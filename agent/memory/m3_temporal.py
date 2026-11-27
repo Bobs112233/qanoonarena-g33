@@ -156,6 +156,15 @@ class TemporalGraphMemory(Memory):
                         {"doc_id": d.doc_id, "valid_from": d.meta.get("valid_from"),
                          "valid_to": d.meta.get("valid_to"), "amended_by": d.meta.get("amended_by") or []}
                         for d in versions]
+                    graph["edges"] = [e for e in graph["edges"]
+                                      if not (e["from"] == section and e["relation"] == "amended_by")]
+                    for version in graph["law_versions"][section]:
+                        for note in version["amended_by"]:
+                            graph["edges"].append({
+                                "from": section, "relation": "amended_by", "to": note,
+                                "years_mentioned": re.findall(r"\b(?:18|19|20)\d{2}\b", note),
+                                "source": version["doc_id"],
+                            })
                     written.append({"kind": "law_reference", "value": section, "turn": turn})
 
         # Generic filler and answer-style requests are not durable legal facts.

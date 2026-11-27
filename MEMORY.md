@@ -2,7 +2,7 @@
 
 ## What is stored
 
-Each session has an in-process graph in `TemporalGraphMemory.graphs`. Its `matter` node has labelled edges to the latest user-stated event date (`occurred_on`), legal topic, other person, Act and section. Each fact records the turn that supplied it. Up to six brief user event statements are retained. For a section the user names, the graph also holds the fixed corpus's document ID, validity interval if supplied, and amendment notes. These are source-backed law references, separate from user facts.
+Each session has an in-process graph in `TemporalGraphMemory.graphs`. Its `matter` node has labelled edges to the latest user-stated event date (`occurred_on`), legal topic, other person, Act and section. Each fact records the turn that supplied it. Up to six brief user event statements are retained. For a section the user names, the graph also holds the fixed corpus's document ID and `amended_by` edges, including years mentioned in each note. These are source-backed law references, separate from user facts. The supplied corpus does not provide `valid_from` or `valid_to` for its 1,205 statute records; a note's year alone is not proof of a version's effective date.
 
 ## Write policy
 

@@ -38,8 +38,8 @@ edges to the latest user-stated date, topic, other person, Act and section, each
 with its source turn. Up to six short user event statements are kept. Dates in ISO,
 day--month--year and month--day--year forms are normalised to ISO. A later explicit
 correction replaces the older edge. Retrieved hits and model answers are never written
-as user facts. For a section the user names, memory keeps only source-backed version
-metadata from the fixed corpus. On reading, it prioritises section, topic and date,
+as user facts. For a section the user names, memory adds source-backed amendment
+edges with the years mentioned in the corpus notes. On reading, it prioritises section, topic and date,
 then recent events, within the fixed 768-token budget. Its retrieval hint contains
 the section, topic, Act and date. Amendment notes are shown when the question asks
 about amendment history; a note's year is not treated as an effective date unless
