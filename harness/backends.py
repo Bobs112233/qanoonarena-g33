@@ -109,7 +109,9 @@ class HFBackend(Backend):
         if torch.cuda.is_available():
             torch.cuda.manual_seed_all(seed)
         d = self.cfg["decoding"]
-        ids = self.tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt").to(self.model.device)
+        encoded = self.tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt")
+        # Transformers 5 returns BatchEncoding here; older releases return a tensor.
+        ids = (encoded["input_ids"] if hasattr(encoded, "keys") else encoded).to(self.model.device)
         with torch.no_grad():
             out = self.model.generate(
                 ids, max_new_tokens=d["max_new_tokens"], do_sample=d["temperature"] > 0,
