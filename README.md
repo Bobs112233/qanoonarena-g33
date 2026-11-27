@@ -7,6 +7,11 @@ this file tells you how to use the code.
 
 > **Not legal advice.** This chatbot is a student research prototype.
 
+G33 uses M3 timeline memory and A1 QLoRA SFT. Keep the GitHub repository private and
+grant the course TA access: the supplied corpus and question sets are course material.
+The final `results/` and `submission/` bundles must be produced by the real `hf`
+backend after training; mock runs are only pipeline checks.
+
 ---
 
 ## 1. What is in the box
