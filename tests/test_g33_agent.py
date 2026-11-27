@@ -1,5 +1,7 @@
-"""Focused checks for the two G33 changes to the starter agent."""
+"""Focused checks for the G33 memory and citation monitor."""
+import os
 import unittest
+from unittest.mock import patch
 
 from agent.cite_check import check
 from agent.memory.m3_temporal import TemporalGraphMemory, normalise_date
@@ -39,6 +41,19 @@ class TimelineMemoryTests(unittest.TestCase):
         self.assertLessEqual(approx_tokens(read.text), 20)
         self.memory.reset("case")
         self.assertEqual(self.memory.read("case", "", 768, approx_tokens).text, "")
+
+    def test_event_limit_ablation_keeps_two_latest_events(self):
+        with patch.dict(os.environ, {"QA_M3_EVENT_LIMIT": "2"}):
+            memory = TemporalGraphMemory()
+        memory.reset("case")
+        for turn, msg in enumerate(("I visited the court office.",
+                                    "The clerk gave me a receipt.",
+                                    "I returned the next morning."), 1):
+            memory.write("case", turn, msg, None, {})
+        read = memory.read("case", "What did I do?", 768, approx_tokens)
+        self.assertNotIn("court office", read.text)
+        self.assertIn("gave me a receipt", read.text)
+        self.assertIn("next morning", read.text)
 
 
 class CitationTests(unittest.TestCase):

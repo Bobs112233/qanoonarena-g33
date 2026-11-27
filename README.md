@@ -155,6 +155,10 @@ python -m harness.summarize --group G07 --split dev   # table, effects and confi
 python -m harness.summarize --group G07 --split dev --latex > report/table_2x2.tex
 ```
 
+For G33, `notebooks/G33_colab.ipynb` runs A1 training, the full practice evaluation,
+and `scripts/run_ablation.sh adapters/a1`. The ablation retains two user events
+instead of the default six and keeps its evaluator outputs under `G33ABL2`.
+
 ### Competition window (secret test)
 
 When the instructor releases `secret_test_questions.jsonl`, run your versions on it:
@@ -164,6 +168,9 @@ python -m harness.evaluate --group G07 --memory M2 --adapter A1 --adapter-path .
        --split test --questions secret_test_questions.jsonl --all-seeds
 python -m harness.trace_export --group G07 --split test
 ```
+
+For G33, `bash scripts/run_secret.sh secret_test_questions.jsonl adapters/a1`
+runs all four versions and all three seeds, then checks the secret trace bundle.
 
 Submit the `results/*_test_*` files and `submission/G07_traces_test.jsonl.gz`.
 

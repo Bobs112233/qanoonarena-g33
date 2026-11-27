@@ -6,6 +6,7 @@ section the user named; retrieved hits and model answers never become user facts
 """
 from __future__ import annotations
 
+import os
 import re
 from datetime import date
 
@@ -57,6 +58,9 @@ class TemporalGraphMemory(Memory):
     def __init__(self):
         self.graphs: dict[str, dict] = {}
         self.corpus = Corpus()
+        # The default keeps six events. The environment switch supports the
+        # required within-memory ablation without changing fixed harness settings.
+        self.event_limit = max(1, min(6, int(os.getenv("QA_M3_EVENT_LIMIT", "6"))))
 
     def reset(self, session_id):
         self.graphs[session_id] = {"facts": {}, "events": [], "law_versions": {}, "edges": []}
@@ -174,6 +178,6 @@ class TemporalGraphMemory(Memory):
                 graph["events"][-1] = {"turn": turn, "text": event}
             else:
                 graph["events"].append({"turn": turn, "text": event})
-                graph["events"] = graph["events"][-6:]
+                graph["events"] = graph["events"][-self.event_limit:]
             written.append({"kind": "event", "turn": turn, "text": event})
         return written

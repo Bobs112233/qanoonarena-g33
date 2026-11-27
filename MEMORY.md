@@ -12,6 +12,8 @@ The `memory_write` node runs after each answer. It extracts dates in ISO, `3 Mar
 
 The `memory_read` node puts the named section, topic, date, party and Act into the prompt in that order, followed by recent user events. When the question asks about amendment history, it can add source-backed amendment notes for the named section. It excludes a corpus version whose stated validity interval does not cover the user's date. If the corpus does not provide validity dates, memory does not invent an effective date. Lines are included only while they fit the fixed 768-token budget. The section, topic, Act and date also form the retrieval hint so the fixed BM25 search can find the relevant source.
 
+For the Step 5 memory ablation, `QA_M3_EVENT_LIMIT=2` retains two recent user events instead of the default six. `scripts/run_ablation.sh` evaluates that variant under a separate result prefix; the official four-version runs use the default. The ablation changes no fixed harness setting.
+
 ## Three short examples
 
 1. **Earlier section:** The user names section 17 of the Pakistan Penal Code, asks for a short answer, then asks whether “this section” was amended. The read node retains `PPC-17` and the corpus amendment note; it drops the style request. The supported answer identifies the Central Laws (Statute Reform) Ordinance, 1960 and cites `PPC-17`.
