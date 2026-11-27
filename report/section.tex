@@ -46,9 +46,9 @@ about amendment history; a note's year is not treated as an effective date unles
 the corpus provides a validity interval.
 
 \subsection{Training}
-The instructor's train split yielded 1,851 SFT examples using
-\texttt{harness.build\_sft\_data}; \texttt{harness.leakage\_check} found no overlap
-with evaluation questions. A1 QLoRA uses the pinned Qwen3-4B backbone, two epochs,
+The instructor's train split yielded 1,851 SFT examples using the supplied data
+builder. The leakage checker found no overlap with evaluation questions. A1 QLoRA
+uses the pinned Qwen3-4B backbone, two epochs,
 LoRA rank 16, alpha 32, dropout 0.05, learning rate $2\times10^{-4}$ and maximum
 sequence length 2048. \todo{Insert actual GPU, training duration, adapter link,
 hash and loss curve after training.}
@@ -94,9 +94,8 @@ overlap or interfere?}
 \toprule
 Setting & Score & Memory recall & Tokens/turn \\
 \midrule
-\todo{e.g. budget 256} & & & \\
-\todo{budget 768 (default)} & & & \\
-\todo{budget 1536} & & & \\
+Two recent user events & \todo{} & & \\
+Six recent user events (default) & \todo{} & & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -138,8 +137,13 @@ Mx+Ax & & & & & & & & \\
 one success and one failure. Quote the memory read/write and the citations from the trace.}
 
 \section{Limitations and ethics}
-\todo{What the system must not be used for; where it was wrong in ways a lay user could not detect;
-every deviation from the fixed controls (or ``None'').}
+This is a course research prototype, not a source of legal advice. Its section and date
+extraction depends on narrow patterns, so an unfamiliar phrasing can leave out a fact
+that matters to the applicable law. BM25 retrieves only five chunks and can miss a
+controlling provision; a plausible answer or citation is therefore not proof that the
+right source was consulted. The practice-set correctness rule checks answer keywords,
+which can miss substantive errors in otherwise fluent prose. \todo{Add one observed
+failure that a lay reader might not detect, and state the recorded deviations.}
 
 \section*{Contributions}
 \begin{itemize}[leftmargin=*,nosep]

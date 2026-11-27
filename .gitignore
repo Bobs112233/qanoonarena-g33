@@ -11,3 +11,5 @@ data_sft*.jsonl
 report/*.aux
 report/*.log
 report/*.out
+report/failure_candidates.md
+tmp/
