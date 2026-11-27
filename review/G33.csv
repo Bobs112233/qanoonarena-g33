@@ -1,0 +1,11 @@
+session_id,decision,reason
+G21-T1-01,fix,A bounced cheque alone does not establish PPC-489F: dishonest issuance toward a loan or obligation is required. Remove the claim that the bank-fault proviso is his only way out.
+G21-T1-02,accept,"LA-3 requires dismissal even when limitation is not pleaded, subject to sections 4 to 25; the quote supports the main answer."
+G21-T2-01,accept,The judgment in SHC-138279 dismisses the appeal and confirms the leave-to-defend application was late; the quote proves the outcome.
+G21-T2-02,accept,SHC-108876 says there was no evidence to quantify the shop damages; the quote directly supports the answer.
+G21-T3-01,accept,"PPC-406 gives a maximum of seven years; the offence is identified in turn 1, which the final question needs."
+G21-T3-02,fix,The SRA-12 quote supports the presumption about money damages but not the answer's claim that the court may order specific performance. Add the opening sentence of section 12 as evidence.
+G21-T4-01,accept,"TPA-135 records substitution by Act No. VI of 1944, section 3; the final turn needs the section named in turn 1."
+G21-T4-02,accept,"PPC-460 records substitution by Act II of 1997, sections 8 and 9; the final turn needs the section named in turn 1."
+G21-T5-01,accept,"The Dowry and Bridal Gifts (Restriction) Act is outside the supplied corpus, so an answer without a source should be refused."
+G21-T5-02,accept,"There is no CPC-160 section in the supplied corpus, so refusal with no citation is appropriate."
