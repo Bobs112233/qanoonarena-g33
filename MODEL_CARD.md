@@ -7,7 +7,7 @@
 | Download link | Pending training and upload |
 | Base model | `Qwen/Qwen3-4B-Instruct-2507` |
 | Method | QLoRA supervised fine-tuning |
-| Adapter hash | Pending trained adapter |
+| Adapter hash | Pending artifact transfer and verification |
 
 ## Training data
 
@@ -24,6 +24,6 @@ Two epochs; LoRA rank 16, alpha 32, dropout 0.05; learning rate 0.0002; maximum 
 
 ## Training and evaluation record
 
-Training has not run yet. GPU model, wall-clock time, GPU-hours, loss curve, adapter link and hash, practice-set results, and three observed failure cases must be filled from the actual run. No result or loss is inferred from a mock backend.
+The SFT run finished all 464 steps on a Tesla T4 in 203.7 minutes (3.40 GPU-hours). The Colab run saved `adapters/a1` and generated `sft_loss.png`. The adapter download link and hash, local copy of the loss curve, full practice-set results, and three observed failure cases will be added after artifact transfer and real evaluation. No result or loss is inferred from a mock backend.
 
 ![A1 SFT training loss](report/sft_loss.png)

@@ -50,8 +50,9 @@ The instructor's train split yielded 1,851 SFT examples using the supplied data
 builder. The leakage checker found no overlap with evaluation questions. A1 QLoRA
 uses the pinned Qwen3-4B backbone, two epochs,
 LoRA rank 16, alpha 32, dropout 0.05, learning rate $2\times10^{-4}$ and maximum
-sequence length 2048. \todo{Insert actual GPU, training duration, adapter link,
-hash and loss curve after training.}
+sequence length 2048. Training completed all 464 steps on a Tesla T4 in 203.7
+minutes (3.40 GPU-hours). \todo{Insert adapter link, hash and loss curve after
+artifact transfer.}
 
 \subsection{Citation monitor}
 The citation monitor checks both the JSON citation list and bracketed citations in
