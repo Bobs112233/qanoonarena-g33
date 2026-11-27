@@ -16,7 +16,7 @@ SINGLE = (
     "SUBMISSION.md", "MEMORY.md", "MODEL_CARD.md", "ERRORS.csv",
     "DEVIATIONS.md", "contrib/G33.jsonl", "review/G33.csv",
     "report/section.tex", "report/section.pdf", "report/table_2x2.tex",
-    "report/ablation.txt", "report/dashboard_dev.png",
+    "report/ablation.txt", "report/dashboard_dev.png", "report/sft_loss.png",
 )
 DIRS = ("results", "submission")
 

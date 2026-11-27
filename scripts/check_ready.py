@@ -23,7 +23,7 @@ def require(path: Path, label: str):
 
 for path in ("SUBMISSION.md", "contrib/G33.jsonl", "review/G33.csv", "MEMORY.md", "MODEL_CARD.md",
              "ERRORS.csv", "DEVIATIONS.md", "report/section.tex", "report/section.pdf",
-             "report/dashboard_dev.png"):
+             "report/dashboard_dev.png", "report/sft_loss.png"):
     require(ROOT / path, path)
 
 submission_note = ROOT / "SUBMISSION.md"

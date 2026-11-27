@@ -25,3 +25,5 @@ Two epochs; LoRA rank 16, alpha 32, dropout 0.05; learning rate 0.0002; maximum 
 ## Training and evaluation record
 
 Training has not run yet. GPU model, wall-clock time, GPU-hours, loss curve, adapter link and hash, practice-set results, and three observed failure cases must be filled from the actual run. No result or loss is inferred from a mock backend.
+
+![A1 SFT training loss](report/sft_loss.png)
