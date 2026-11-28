@@ -1,0 +1,31 @@
+{
+  "run_id": "G33_M0+A0_dev_s13_20261128-223910",
+  "group_id": "G33",
+  "config": "M0+A0",
+  "memory": "M0",
+  "adapter": "A0",
+  "seed": 13,
+  "split": "dev",
+  "config_hash": "f1c935f7080e",
+  "adapter_hash": "none",
+  "backend": "hf",
+  "prompt_hash": "20043fdea53f",
+  "corpus_hash": "6e449a2a1669",
+  "n_sessions": 20,
+  "wall_clock_s": 93.3,
+  "python": "3.13.16",
+  "summary": {
+    "score": 62.87,
+    "accuracy": 0.95,
+    "citation_f1": 0.0,
+    "abstain_f1": 0.9744,
+    "memory_recall": 0.0,
+    "efficiency": 1.0,
+    "tokens_per_turn": 1014.9,
+    "latency_p50_ms": 3931,
+    "latency_p95_ms": 10614,
+    "ungrounded_rate": 0,
+    "n_turns": 20
+  },
+  "warning": ""
+}

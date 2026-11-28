@@ -157,7 +157,7 @@ def merge(a: argparse.Namespace) -> None:
             writer.writeheader()
             writer.writerows({key: row.get(key, "") for key in RESULT_COLUMNS} for row in rows)
         base = None if manifests[0]["config"] == "M0+A0" else baseline_tokens(
-            ROOT / "results", a.group, a.split, a.seed)
+            ROOT / "results", a.baseline_group or a.group, a.split, a.seed)
         summary = aggregate(rows, load_config()["scoring"]["weights"], base)
     merged = dict(manifests[0], n_sessions=len(sessions),
                   wall_clock_s=round(sum(float(m["wall_clock_s"]) for m in manifests), 1),
@@ -175,6 +175,7 @@ def main() -> None:
     parser.add_argument("--memory", required=True)
     parser.add_argument("--adapter", required=True)
     parser.add_argument("--adapter-path")
+    parser.add_argument("--baseline-group", help="group whose M0+A0 tokens are the comparator for an ablation")
     parser.add_argument("--split", default="dev")
     parser.add_argument("--questions")
     parser.add_argument("--seed", type=int, required=True)

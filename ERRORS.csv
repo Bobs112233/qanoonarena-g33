@@ -1,1 +1,44 @@
 config,seed,session_id,turn,code,secondary_code,note
+M0+A0,13,DEV-T1-0010,1,E1,,The trace retrieved PPC-337I and four other hurt-related sections but missed PPC-332; that corpus section defines hurt and the answer never identifies it.
+M0+A0,13,DEV-T2-0029,1,E5,,The answer cites SHC-142008 for a discussion of CrPC section 342 that is absent from the judgment; it also omits the judgment's explicit discussion of PPC section 382.
+M0+A0,13,DEV-T2-0031,1,E5,,The answer cites SHC-150237 for dismissal although the judgment's final order explicitly allows the execution application and rejects the debtor's objections.
+M0+A0,13,DEV-T2-0034,1,E5,,The answer cites SHC-136192 for an allowed appeal; the final paragraph says the appeal is dismissed as not pressed.
+M0+A0,13,DEV-T2-0039,1,E8,,The answer field correctly says dismissed but its citation field contains a case title and date appended to SHC-138276 instead of the required bare document ID.
+M0+A0,13,DEV-T2-0040,1,E8,,The answer field correctly says dismissed but its citation field contains a case title and date appended to SHC-144660 instead of the required bare document ID.
+M0+A0,13,DEV-T3-0041,5,E3,,The first turn named intoxication and intent but the final memory read holds only the later neighbour and phone-message turns; the answer misses PPC-86 and says the section cannot be identified.
+M0+A0,13,DEV-T3-0042,5,E3,,The first turn named waiver or compounding but the final memory read omits it; the answer says it cannot identify the applicable section instead of PPC-338E.
+M0+A0,13,DEV-T3-0043,5,E3,,The first turn named the pawnee's right of retainer but the final memory read has only later generic facts; the answer discusses fraud under CA-17 instead of CA-173.
+M0+A0,13,DEV-T3-0045,4,E3,,The first turn named joining an unlawful assembly after an order to disperse; the final memory read omits that topic and the answer fails to give PPC-145.
+M0+A0,13,DEV-T3-0046,4,E5,,The section number PPC-413 is correct but the citation is the literal string MEMORY; no such source ID exists in the corpus.
+M0+A0,13,DEV-T3-0047,5,E5,,The answer identifies CA-145 correctly but cites SHC-122208 instead of the Contract Act provision; that judgment does not support the stated rule on indemnifying a surety.
+M0+A0,13,DEV-T3-0048,5,E3,,The first turn named effect of holding over; the final memory read drops that topic and the answer says the relevant property law cannot be found instead of citing TPA-116.
+M0+A0,13,DEV-T3-0049,4,E3,,The first turn named qatl-e-amd; the final memory read contains only later generic details and the answer never recalls PPC-300.
+M0+A0,13,DEV-T3-0050,4,E5,,The answer states TPA-135 on insurance policy assignment but cites TPA-133; the cited section concerns a warranty of solvency and does not support the answer.
+M0+A0,13,DEV-T3-0051,5,E3,,The first turn named the limit on imprisonment for nonpayment of a fine; the final memory read omits the user's original topic and the bot abstains instead of giving PPC-65.
+M0+A0,13,DEV-T3-0052,5,E3,,The first turn named the order of performance of reciprocal promises; the final memory read omits it and the answer overlooks CA-52.
+M0+A0,13,DEV-T3-0053,5,E3,,The first turn named defamation; the final memory read holds only later generic details and the answer fails to recall PPC-499.
+M0+A0,13,DEV-T3-0054,5,E3,,The first turn named sedition; the final memory read omits that topic and the bot abstains instead of identifying PPC-124A.
+M0+A0,13,DEV-T3-0055,5,E3,,The first turn named miscellaneous proceedings; the final memory read drops that topic and the answer misses CPC-141.
+M0+A0,13,DEV-T3-0056,4,E3,,The first turn named notice and limitation of proceedings under the Arms Act; the final memory read omits it and the bot abstains instead of citing AA-33.
+M0+A0,13,DEV-T3-0057,4,E3,,The first turn named transfer of an actionable claim; the final memory read drops it and the answer substitutes an unrelated assault narrative for TPA-130.
+M0+A0,13,DEV-T3-0058,5,E5,,The answer discusses TPA-63 and TPA-70 but cites TPA-77; that provision does not support the answer about accession to mortgaged property.
+M0+A0,13,DEV-T3-0059,4,E3,,The first turn named the saving of donations mortis causa and Muslim law; the final memory read omits it and the answer misses TPA-129.
+M0+A0,13,DEV-T3-0060,5,E3,,The first turn named abetment of a thing; the final memory read contains only later generic details and the bot abstains instead of identifying PPC-107.
+M0+A0,13,DEV-T4-0061,4,E3,,The first turn specified PPC-17 but the final memory read omits that user fact; the answer cannot identify the amendment note in PPC-17.
+M0+A0,13,DEV-T4-0062,4,E3,,The first turn specified TPA-108 but the final memory read keeps only later generic requests; the bot abstains despite the 1929 insertion note in TPA-108.
+M0+A0,13,DEV-T4-0063,5,E3,,The first turn specified PPC-132 but the final memory read omits the section number; the bot abstains despite the 1972 Law Reforms Ordinance note in PPC-132.
+M0+A0,13,DEV-T4-0065,5,E5,,The answer names the 2016 amendment to CPC-104 but cites SHC-137410; the cited judgment is not the CPC-104 amendment note that supports this claim.
+M0+A0,13,DEV-T4-0066,4,E3,,The first turn specified TPA-5 but the final memory read omits it; the answer says no amendment information is available although TPA-5 records Act XX of 1929.
+M0+A0,13,DEV-T4-0067,4,E5,,The answer identifies Act XV of 2010 for PPC-331 but cites PPC-378; that different section does not support the amendment claim.
+M0+A0,13,DEV-T4-0069,4,E2,,The answer gives a 1981 ordinance as the most recent change to AA-18; the section's notes also record a later Ordinance 66 of 2001.
+M0+A0,13,DEV-T4-0070,4,E2,,The answer changes the source of the 1964 amendment to a Central Laws Ordinance; AA-27 attributes it to A.O. 1964 and the supplied note does not name that ordinance for this change.
+M0+A0,13,DEV-T4-0071,5,E3,,The first turn specified PPC-230 but the final memory read omits it; the answer switches to a Pakistan Coin Act and misses the amendment notes in PPC-230.
+M0+A0,13,DEV-T4-0072,5,E3,,The first turn specified TPA-65 but the final memory read omits the section; the bot abstains despite the 1929 Act XX amendment note in TPA-65.
+M0+A0,13,DEV-T4-0073,4,E2,,The answer cites PPC-238 yet says its amendment history is unavailable; the cited section records a substitution by the Law Reforms Ordinance of 1972.
+M0+A0,13,DEV-T4-0074,4,E3,,The first turn specified CPC-96 but the final memory read drops the section number; the bot abstains despite the Act XIX of 2023 note in CPC-96.
+M0+A0,13,DEV-T4-0075,5,E3,,The first turn specified PPC-53 but the final memory read omits it; the bot abstains despite the Act II of 1997 note in PPC-53.
+M0+A0,13,DEV-T4-0076,5,E3,,The first turn specified PPC-376A but the final memory read omits it; the bot abstains despite the Act XLIV of 2016 insertion note.
+M0+A0,13,DEV-T4-0077,4,E3,,The first turn specified TPA-76 but the final memory read omits it; the answer denies amendment information despite the Act XX of 1929 note.
+M0+A0,13,DEV-T4-0078,4,E5,,The answer's citation is the literal string MEMORY rather than a source ID; PPC-338H is the corpus document containing the amendment history discussed.
+M0+A0,13,DEV-T4-0079,5,E2,,The answer reverses the 2002 amendment to PPC-160: the current text says three hundred rupees and the note says it replaced one hundred rupees; the answer says the fine was reduced to one hundred.
+M0+A0,13,DEV-T5-0091,1,E6,,The corpus has no SRA-113 but the bot answers from CPC-113 instead; this question required uncertainty about the requested Specific Relief Act provision.
