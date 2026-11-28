@@ -12,6 +12,17 @@ ROOT = Path(__file__).resolve().parents[1]
 SEEDS = (13, 42, 2026)
 VERSIONS = ("M0+A0", "M3+A0", "M0+A1", "M3+A1")
 missing = []
+pred_keys_by_run = {}
+
+
+def jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+dev_questions = jsonl(ROOT / "harness/data/dev.jsonl")
+dev_turns = {(s["session_id"], i) for s in dev_questions for i, _ in enumerate(s["turns"], 1)}
+dev_scored = {(s["session_id"], i) for s in dev_questions
+              for i, turn in enumerate(s["turns"], 1) if turn.get("gold")}
 
 
 def require(path: Path, label: str):
@@ -62,6 +73,7 @@ for split in ("dev", "test"):
         for seed in SEEDS:
             stem = ROOT / "results" / f"G33_{version}_{split}_s{seed}"
             manifest = stem.with_suffix(".json")
+            data = None
             if require(manifest, str(manifest.relative_to(ROOT))):
                 data = json.loads(manifest.read_text())
                 if data.get("backend") != "hf" or data.get("warning"):
@@ -70,14 +82,46 @@ for split in ("dev", "test"):
                     missing.append(f"{manifest.name} is not the full practice set")
                 if split == "test" and data.get("n_sessions", 0) < 1:
                     missing.append(f"{manifest.name} has no secret sessions")
-            require(stem.with_suffix(".pred.jsonl"), str(stem.with_suffix(".pred.jsonl").relative_to(ROOT)))
+            pred_path = stem.with_suffix(".pred.jsonl")
+            if require(pred_path, str(pred_path.relative_to(ROOT))):
+                preds = jsonl(pred_path)
+                keys = [(p["session_id"], int(p["turn"])) for p in preds]
+                if len(keys) != len(set(keys)):
+                    missing.append(f"{pred_path.name} has duplicate turns")
+                pred_keys_by_run[(split, version, seed)] = set(keys)
+                if split == "dev" and set(keys) != dev_turns:
+                    missing.append(f"{pred_path.name} does not cover every practice turn")
+                if split == "test" and data and len({k[0] for k in keys}) != data.get("n_sessions"):
+                    missing.append(f"{pred_path.name} does not match test session count")
             if split == "dev":
-                require(stem.with_suffix(".csv"), str(stem.with_suffix(".csv").relative_to(ROOT)))
+                score_path = stem.with_suffix(".csv")
+                if require(score_path, str(score_path.relative_to(ROOT))):
+                    with score_path.open(newline="", encoding="utf-8") as handle:
+                        scores = list(csv.DictReader(handle))
+                    keys = [(r["session_id"], int(r["turn"])) for r in scores]
+                    if len(keys) != len(dev_scored) or set(keys) != dev_scored:
+                        missing.append(f"{score_path.name} does not cover every scored practice turn")
     trace = ROOT / "submission" / f"G33_traces_{split}.jsonl.gz"
     if require(trace, str(trace.relative_to(ROOT))):
+        traced = {}
         with gzip.open(trace, "rt", encoding="utf-8") as f:
-            if not any('"name": "turn"' in line for line in f):
-                missing.append(f"{trace.name} has no turn spans")
+            for line in f:
+                span = json.loads(line)
+                if span.get("name") != "turn":
+                    continue
+                attrs = span["attributes"]
+                if attrs.get("group_id") != "G33" or attrs.get("split") != split:
+                    continue
+                key = (attrs["config"], int(attrs["seed"]))
+                traced.setdefault(key, []).append((attrs["session_id"], int(attrs["turn"])))
+        for version in VERSIONS:
+            for seed in SEEDS:
+                actual = traced.get((version, seed), [])
+                expected = pred_keys_by_run.get((split, version, seed))
+                if split == "dev":
+                    expected = dev_turns
+                if expected is not None and (len(actual) != len(expected) or set(actual) != expected):
+                    missing.append(f"{trace.name} has incomplete or duplicate {version} seed {seed} turns")
 
 require(ROOT / "report/table_2x2.tex", "report/table_2x2.tex")
 require(ROOT / "report/ablation.txt", "report/ablation.txt")
