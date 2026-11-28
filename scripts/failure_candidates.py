@@ -66,7 +66,12 @@ def main() -> None:
         manifest = json.loads(result_path.with_suffix(".json").read_text())
         if manifest.get("backend") != "hf":
             continue
-        spans_by_turn = turn_spans(manifest["run_id"])
+        spans_by_turn = {}
+        for run_id in manifest.get("run_ids", [manifest["run_id"]]):
+            for key, spans in turn_spans(run_id).items():
+                if key in spans_by_turn:
+                    raise ValueError(f"Duplicate trace turn for {key}")
+                spans_by_turn[key] = (run_id, spans)
         pred_path = result_path.with_suffix(".pred.jsonl")
         predictions = {(p["session_id"], p["turn"]): p for p in load_jsonl(pred_path)}
         with result_path.open(newline="") as stream:
@@ -86,9 +91,10 @@ def main() -> None:
             pred = predictions[key]
             gold = item.get("gold") or {}
             answer = pred["answer"]
-            spans = spans_by_turn.get(key)
-            if spans is None:
+            trace_record = spans_by_turn.get(key)
+            if trace_record is None:
                 raise ValueError(f"No trace turn for {manifest['run_id']} {key}")
+            run_id, spans = trace_record
             nodes = {span["name"]: span["attributes"] for span in spans}
             evidence_ids = list(dict.fromkeys(
                 list(gold.get("citations") or []) + list(answer.get("citations") or [])
@@ -104,7 +110,7 @@ def main() -> None:
                 f"- Retrieved IDs: {pred.get('retrieved', [])}",
                 f"- Metrics: correct={row['correct']}, cite_precision={row['cite_precision']}, cite_recall={row['cite_recall']}, ungrounded={row['ungrounded_cites']}, parse_ok={row['parse_ok']}",
                 f"- Gold evidence: {gold.get('evidence', [])}",
-                f"- Trace: `traces/{manifest['run_id']}.jsonl`, trace ID `{spans[0]['trace_id']}`",
+                f"- Trace: `traces/{run_id}.jsonl`, trace ID `{spans[0]['trace_id']}`",
                 f"- Memory read: {nodes.get('memory_read', {}).get('text', '')}",
                 f"- Memory write: {nodes.get('memory_write', {}).get('items', [])}",
                 f"- Citation check: {nodes.get('cite_check', {})}",

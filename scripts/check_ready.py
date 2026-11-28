@@ -46,6 +46,16 @@ if errors.is_file():
         rows = list(csv.DictReader(f))
     if len(rows) < 60 or any(not row.get("code") or not row.get("note") for row in rows):
         missing.append(f"ERRORS.csv has {len(rows)} labelled mistakes; need at least 60")
+    seen_errors = set()
+    for row in rows:
+        key = (row.get("config"), row.get("seed"), row.get("session_id"), row.get("turn"))
+        if key in seen_errors:
+            missing.append(f"ERRORS.csv repeats {key}")
+        seen_errors.add(key)
+        if row.get("code") not in {f"E{i}" for i in range(1, 9)}:
+            missing.append(f"ERRORS.csv has invalid primary code at {key}")
+        if row.get("secondary_code") and row["secondary_code"] not in {f"E{i}" for i in range(1, 9)}:
+            missing.append(f"ERRORS.csv has invalid secondary code at {key}")
 
 for split in ("dev", "test"):
     for version in VERSIONS:
