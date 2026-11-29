@@ -13,6 +13,7 @@ SEEDS = (13, 42, 2026)
 VERSIONS = ("M0+A0", "M3+A0", "M0+A1", "M3+A1")
 missing = []
 pred_keys_by_run = {}
+dev_trace_keys = set()
 
 
 def jsonl(path: Path) -> list[dict]:
@@ -67,6 +68,8 @@ if errors.is_file():
             missing.append(f"ERRORS.csv has invalid primary code at {key}")
         if row.get("secondary_code") and row["secondary_code"] not in {f"E{i}" for i in range(1, 9)}:
             missing.append(f"ERRORS.csv has invalid secondary code at {key}")
+        if row.get("config") not in VERSIONS or row.get("seed") not in {str(s) for s in SEEDS}:
+            missing.append(f"ERRORS.csv has unknown config or seed at {key}")
 
 for split in ("dev", "test"):
     for version in VERSIONS:
@@ -114,6 +117,8 @@ for split in ("dev", "test"):
                     continue
                 key = (attrs["config"], int(attrs["seed"]))
                 traced.setdefault(key, []).append((attrs["session_id"], int(attrs["turn"])))
+                if split == "dev":
+                    dev_trace_keys.add((key[0], key[1], attrs["session_id"], int(attrs["turn"])))
         for version in VERSIONS:
             for seed in SEEDS:
                 actual = traced.get((version, seed), [])
@@ -122,6 +127,16 @@ for split in ("dev", "test"):
                     expected = dev_turns
                 if expected is not None and (len(actual) != len(expected) or set(actual) != expected):
                     missing.append(f"{trace.name} has incomplete or duplicate {version} seed {seed} turns")
+
+if dev_trace_keys and errors.is_file():
+    for row in rows:
+        try:
+            key = (row["config"], int(row["seed"]), row["session_id"], int(row["turn"]))
+        except (KeyError, TypeError, ValueError):
+            missing.append(f"ERRORS.csv has an invalid trace key: {row}")
+            continue
+        if key not in dev_trace_keys:
+            missing.append(f"ERRORS.csv label has no practice trace: {key}")
 
 require(ROOT / "report/table_2x2.tex", "report/table_2x2.tex")
 require(ROOT / "report/ablation.txt", "report/ablation.txt")
