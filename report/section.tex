@@ -137,8 +137,28 @@ M3+A1 & & & & & & & & \\
 \end{tabular}
 \end{table}
 
-\todo{What the interaction and the failure counts tell you. Then two annotated traces, turn by turn:
-one success and one failure. Quote the memory read/write and the citations from the trace.}
+\todo{What the interaction and the failure counts tell you.}
+
+\paragraph{Trace: supported outcome.} In M0+A0 seed 13, DEV-T2-0021 asks for the
+outcome of a Sindh High Court acquittal appeal. At turn 1 the memory read is empty;
+retrieval returns \texttt{SHC-138194} in four of its five slots. The model says the
+appeal was dismissed and cites \texttt{SHC-138194}. The citation check reports zero
+ungrounded IDs, and the memory write stores the raw turn. The judgment's final
+paragraph expressly dismisses the appeal, so both the outcome and its citation
+are supported by the corpus.
+
+\paragraph{Trace: lost opening fact.} In M0+A0 seed 13, DEV-T3-0041 opens with an
+intoxication and intent question. Turn 1 retrieves \texttt{PPC-86} and answers with
+that section; turns 2 and 3 retain the opening user statement in the memory read
+and again cite \texttt{PPC-86}. Each turn writes a raw turn. At turn 4 the memory
+read starts with the later family discussion, and retrieval instead returns case
+documents; the answer names section 86 but cites four case IDs rather than
+\texttt{PPC-86}. At turn
+5 the memory read contains only the neighbour and phone-message user turns, though
+its assistant text still mentions section 86. Retrieval again misses
+\texttt{PPC-86}; the model abstains with no citation. The opening facts match the
+corpus text of \texttt{PPC-86}, making this a trace-backed context-loss failure
+rather than a case with no applicable provision.
 
 \section{Limitations and ethics}
 This is a course research prototype, not a source of legal advice. Its section and date
