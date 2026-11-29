@@ -125,19 +125,25 @@ M3+A1 & & & \\
 
 \begin{table}[H]
 \centering\small
-\caption{Labelled failures per version (codes E1 to E8, from \texttt{ERRORS.csv}).}
+\caption{Labelled failures in selected completed traces (primary codes E1 to E8, from \texttt{ERRORS.csv}).}
 \label{tab:\groupid-errors}
 \begin{tabular}{lcccccccc}
 \toprule
 Version & E1 & E2 & E3 & E4 & E5 & E6 & E7 & E8 \\
 \midrule
-M0+A0 & & & & & & & & \\
-M3+A1 & & & & & & & & \\
+M0+A0 & 2 & 4 & 25 & 1 & 12 & 1 & 7 & 2 \\
+M3+A1 & 1 & 0 & 0 & 0 & 5 & 0 & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\todo{What the interaction and the failure counts tell you.}
+The 60 labels are individual turn-level diagnoses, not rates: 54 come from the
+complete M0+A0 seed-13 run and six from the first 40 sessions of M3+A1 seed 13.
+Those unequal samples cannot establish a between-version improvement. Among the
+baseline labels, E3 (25) and E5 (12) are the most frequent primary codes; the
+observed M3+A1 labels are chiefly citation-support errors (E5, five of six).
+The full factorial comparison and interaction will be reported from the complete
+three-seed practice runs, rather than inferred from this selected error sample.
 
 \paragraph{Trace: supported outcome.} In M0+A0 seed 13, DEV-T2-0021 asks for the
 outcome of a Sindh High Court acquittal appeal. At turn 1 the memory read is empty;
