@@ -24,6 +24,18 @@ Two epochs; LoRA rank 16, alpha 32, dropout 0.05; learning rate 0.0002; maximum 
 
 ## Training and evaluation record
 
-The SFT run finished all 464 steps on a Tesla T4 in 203.7 minutes (3.40 GPU-hours). The adapter archive was checked with `unzip -t`, extracted to `adapters/a1`, and backed up to Google Drive. The logged training loss fell from 0.687 at step 10 to 0.146 at step 460. Full practice-set results and three trace-backed mistake examples will be added after evaluation. No result or loss is inferred from a mock backend.
+The SFT run finished all 464 steps on a Tesla T4 in 203.7 minutes (3.40 GPU-hours). The adapter archive was checked with `unzip -t`, extracted to `adapters/a1`, and backed up to Google Drive. The logged training loss fell from 0.687 at step 10 to 0.146 at step 460. Full practice-set results will be added after evaluation. No result or loss is inferred from a mock backend.
+
+## Observed practice failures
+
+These examples come from the real `M3+A1` seed 13 prediction files and matching traces. The source documents were checked against the local corpus.
+
+| Session | Code | What went wrong |
+| --- | --- | --- |
+| `DEV-T1-0010`, turn 1 | E1, E5 | Retrieval missed `PPC-332`, which defines hurt. The answer named and cited `PPC-336`, a different provision; the citation monitor flagged it as unsupported by the retrieved sources. |
+| `DEV-T2-0029`, turn 1 | E5 | The answer said the court considered `PPC-324` and cited `SHC-142008`. That judgment contains no section 324 reference; it discusses section 382 PPC. |
+| `DEV-T2-0031`, turn 1 | E5 | The answer said the execution application was dismissed and cited `SHC-150237`. The cited judgment expressly allows the application. |
+
+These failures show that a syntactically valid citation can still support the wrong legal claim. The monitor flags unseen IDs but does not verify every proposition against the cited text.
 
 ![A1 SFT training loss](report/sft_loss.png)
