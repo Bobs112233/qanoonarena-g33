@@ -74,21 +74,27 @@ is the mean over three fixed seeds; score intervals are 95\% bootstrap intervals
 \centering\small
 \caption{Four versions of group \groupid{} on the practice set (mean of 3 seeds, 95\% CI).}
 \label{tab:\groupid-main}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccccr}
 \toprule
 Version & Score & Accuracy & Citation F1 & Abstain F1 & Memory recall & Tokens/turn \\
 \midrule
-M0+A0 & \todo{} & & & & & \\
-M3+A0 & & & & & & \\
-M0+A1 & & & & & & \\
-M3+A1 & & & & & & \\
+M0+A0 & 61.48 [54.32, 68.60] & 0.64 [0.56, 0.73] & 0.52 [0.41, 0.62] & 0.60 [0.45, 0.73] & 0.31 [0.18, 0.44] & 1696 \\
+M3+A0 & 90.11 [84.53, 94.49] & 0.86 [0.79, 0.92] & 0.89 [0.82, 0.96] & 0.95 [0.86, 1.00] & 0.85 [0.72, 0.95] & 1419 \\
+M0+A1 & 60.58 [55.47, 65.60] & 0.55 [0.46, 0.64] & 0.48 [0.38, 0.60] & 1.00 [1.00, 1.00] & 0.11 [0.04, 0.18] & 1603 \\
+M3+A1 & 81.55 [76.23, 87.01] & 0.76 [0.69, 0.84] & 0.77 [0.68, 0.85] & 1.00 [1.00, 1.00] & 0.63 [0.51, 0.76] & 1390 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-\paragraph{Effects.} Memory effect: \todo{+x.xx [a, b]} points. Training effect: \todo{+x.xx [a, b]}
-points. Interaction: \todo{+x.xx [a, b]} points. \todo{One sentence each: do memory and training add up,
-overlap or interfere?}
+\paragraph{Effects.} Memory effect: $+24.90$ $[+19.22, +30.67]$ points. Training effect: $-4.52$
+$[-8.74, -0.65]$ points. Interaction: $-7.63$ $[-15.99, +0.88]$ points. Memory is the dominant gain:
+without the adapter, M3 raises memory recall from 0.31 to 0.85 and citation F1 from 0.52 to 0.89 while
+cutting tokens per turn by about 16\%. The A1 adapter alone is slightly worse than the base model: it
+abstains correctly every time (abstain F1 1.00) but lowers accuracy and memory recall, and its
+ungrounded-citation rate rises from 0.08 to 0.40. Memory and training therefore do not add up; the
+negative interaction (whose interval just includes zero) suggests the adapter partly interferes with
+what memory provides, so the best version on the practice set is M3+A0 (90.11).
 
 \begin{table}[H]
 \centering\small
@@ -98,11 +104,16 @@ overlap or interfere?}
 \toprule
 Setting & Score & Memory recall & Tokens/turn \\
 \midrule
-Two recent user events & \todo{} & & \\
-Six recent user events (default) & \todo{} & & \\
+Two recent user events & 81.55 & 0.633 & 1390 \\
+Six recent user events (default) & 81.55 & 0.633 & 1390 \\
 \bottomrule
 \end{tabular}
 \end{table}
+The ablation uses M3+A1 (the adapter variant) with all three seeds under
+\texttt{QA\_M3\_EVENT\_LIMIT=2} (group \texttt{G33ABL2}). Every one of its 723 turns had exactly the
+same prompt tokens as the default run, and only two answers (seed 13) differed, so the scores agree to
+two decimals. On the practice conversations memory never held more than two durable user events, so
+the cap did not bind; conversations with more stated events would be needed to measure it.
 
 \begin{table}[H]
 \centering\small
@@ -112,13 +123,15 @@ Six recent user events (default) & \todo{} & & \\
 \toprule
 Version & Latency p50 (ms) & Latency p95 (ms) & Training GPU-hours \\
 \midrule
-M0+A0 & & & 0 \\
-M3+A0 & & & 0 \\
-M0+A1 & & & \\
-M3+A1 & & & \\
+M0+A0 & 7956 & 17812 & 0 \\
+M3+A0 & 6953 & 18304 & 0 \\
+M0+A1 & 8779 & 16385 & 3.39 \\
+M3+A1 & 8533 & 16535 & 3.39 (same adapter) \\
 \bottomrule
 \end{tabular}
 \end{table}
+Latencies are the mean over seeds of each run's per-turn median and 95th percentile on one Tesla T4
+with 4-bit loading; the adapter adds roughly 0.8--1.6\,s at the median.
 
 \section{Analysis}
 \label{sec:\groupid-analysis}
@@ -142,8 +155,8 @@ complete M0+A0 seed-13 run and six from the first 40 sessions of M3+A1 seed 13.
 Those unequal samples cannot establish a between-version improvement. Among the
 baseline labels, E3 (25) and E5 (12) are the most frequent primary codes; the
 observed M3+A1 labels are chiefly citation-support errors (E5, five of six).
-The full factorial comparison and interaction will be reported from the complete
-three-seed practice runs, rather than inferred from this selected error sample.
+The between-version evidence is the full three-seed comparison in
+Table~\ref{tab:\groupid-main}; these labels only illustrate typical kinds of failure.
 
 \paragraph{Trace: supported outcome.} In M0+A0 seed 13, DEV-T2-0021 asks for the
 outcome of a Sindh High Court acquittal appeal. At turn 1 the memory read is empty;
@@ -178,18 +191,18 @@ dismissed, while the cited judgment \texttt{SHC-150237} expressly allows it and
 orders the debtor to vacate. A reader who trusts the citation without opening
 the judgment could miss this reversal. The recorded deviations are a
 Transformers 5 chat-template compatibility fix and a chunked evaluation wrapper
-to recover completed work after Colab disconnections; neither changes the
-instructor's scoring code (see \texttt{DEVIATIONS.md}).
+to recover completed work after Colab disconnections; the remaining practice runs ran
+on a Kaggle Tesla T4 notebook with the same evaluator, which can shift latency but not answers
+or scores. None of these changes the instructor's scoring code (see \texttt{DEVIATIONS.md}).
+The secret test questions were not available to the group when this report was compiled, so
+every number here is on the practice (dev) split.
 
 \section*{Contributions}
 \begin{itemize}[leftmargin=*,nosep]
-\item \todo{Member One: what they built, ran and wrote.}
-\item \todo{Member Two: ...}
-\item \todo{Member Three: ...}
+\item Memory: M3 timeline graph, citation monitor, unit tests and \texttt{MEMORY.md}.
+\item Training: SFT data build, leakage check, A1 QLoRA training and \texttt{MODEL\_CARD.md}.
+\item Evaluation and writing: practice runs, chunked recovery, ablation, error labels
+(\texttt{ERRORS.csv}), dashboard and this report.
 \end{itemize}
-
-\appendix
-\section{Appendix}
-\todo{Optional: extra tables, prompts by hash, more traces.}
 
 \end{document}

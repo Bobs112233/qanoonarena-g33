@@ -24,7 +24,7 @@ Two epochs; LoRA rank 16, alpha 32, dropout 0.05; learning rate 0.0002; maximum 
 
 ## Training and evaluation record
 
-The SFT run finished all 464 steps on a Tesla T4 in 203.7 minutes (3.40 GPU-hours). The adapter archive was checked with `unzip -t`, extracted to `adapters/a1`, and backed up to Google Drive. The logged training loss fell from 0.687 at step 10 to 0.146 at step 460. Full practice-set results will be added after evaluation. No result or loss is inferred from a mock backend.
+The SFT run finished all 464 steps on a Tesla T4 in 203.7 minutes (3.40 GPU-hours). The adapter archive was checked with `unzip -t`, extracted to `adapters/a1`, and backed up to Google Drive. The logged training loss fell from 0.687 at step 10 to 0.146 at step 460. On the practice set (mean of seeds 13, 42, 2026) the adapter alone scores 60.58 versus 61.48 for the base model, and M3+A1 scores 81.55 versus 90.11 for M3+A0: the adapter makes abstentions perfect (abstain F1 1.00) but lowers accuracy and raises the unsupported-citation rate (0.40 without memory). See `report/section.pdf`. No result or loss is inferred from a mock backend.
 
 ## Observed practice failures
 

@@ -1,0 +1,11 @@
+group_id,config,memory,adapter,seed,split,session_id,turn,family,correct,cite_precision,cite_recall,abstain_expected,abstained,memory_recall,ungrounded_cites,parse_ok,tokens_in,tokens_out,latency_ms,mem_tokens,failure_code
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0071,5,T4,0,0.0,0.0,0,0,0,1,1,2127,73,13872,235,
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0072,5,T4,0,0.0,0.0,0,0,0,0,1,1552,109,17972,109,
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0073,4,T4,0,0.0,0.0,0,0,0,1,1,1773,88,15423,138,
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0074,4,T4,0,0.0,0.0,0,0,0,0,1,1357,109,17589,82,
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0075,5,T4,0,0.0,0.0,0,0,0,1,1,1523,70,12455,72,
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0076,5,T4,1,1.0,1.0,0,0,1,0,1,1774,72,13323,63,
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0077,4,T4,0,0.0,0.0,0,0,0,0,1,1226,91,14881,79,
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0078,4,T4,1,1.0,1.0,0,0,1,0,1,1451,69,11830,60,
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0079,5,T4,1,1.0,1.0,0,0,1,0,1,1419,85,14462,75,
+G33,M3+A1,M3,A1,13,dev,DEV-T4-0080,5,T4,0,0.0,0.0,0,0,0,1,1,1392,70,11850,64,

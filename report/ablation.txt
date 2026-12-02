@@ -1,0 +1,2 @@
+six events (default): {"score": 81.553, "memory_recall": 0.633, "tokens_per_turn": 1389.733}
+two events: {"score": 81.553, "memory_recall": 0.633, "tokens_per_turn": 1389.7}
